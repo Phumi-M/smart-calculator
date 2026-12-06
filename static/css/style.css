@@ -1,0 +1,352 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --neu-bg: #e9e9ec;
+    --neu-surface: #ececef;
+    --neu-light: #ffffff;
+    --neu-dark: #bebec4;
+    --neu-shadow-dark: #b8b8bf;
+    --neu-text: #1c1c1f;
+    --neu-muted: #a3a3ab;
+    --text: #2c2c30;
+    --muted: #7a7a84;
+    --border: rgba(0, 0, 0, 0.06);
+    --neu-raised:
+        14px 14px 28px var(--neu-shadow-dark),
+        -14px -14px 28px var(--neu-light);
+    --neu-raised-sm:
+        8px 8px 16px var(--neu-shadow-dark),
+        -8px -8px 16px var(--neu-light);
+    --neu-inset:
+        inset 7px 7px 14px var(--neu-dark),
+        inset -7px -7px 14px var(--neu-light);
+    --neu-inset-deep:
+        inset 10px 10px 18px var(--neu-dark),
+        inset -10px -10px 18px var(--neu-light);
+    --neu-inset-press:
+        inset 5px 5px 10px var(--neu-dark),
+        inset -5px -5px 10px var(--neu-light);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--neu-bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    padding: 35px 20px;
+}
+
+button {
+    font: inherit;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.app-title {
+    text-align: center;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* —— Neumorphic calculator (reference) —— */
+
+.neu-calculator {
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
+    background: var(--neu-surface);
+    border-radius: 36px;
+    padding: 28px 22px 30px;
+    box-shadow: var(--neu-raised);
+    border: none;
+}
+
+.neu-display {
+    margin: 0 0 22px;
+    padding: 16px 26px 18px;
+    min-height: 88px;
+    border-radius: 32px;
+    background: var(--neu-surface);
+    box-shadow: var(--neu-inset-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.neu-display .expression {
+    font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    font-weight: 400;
+    color: var(--neu-muted);
+    line-height: 1.2;
+    min-height: 1.2em;
+    width: 100%;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.neu-display .expression.is-empty {
+    visibility: hidden;
+    min-height: 0;
+}
+
+.neu-display .result {
+    font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+    font-weight: 400;
+    color: var(--neu-text);
+    line-height: 1.1;
+    width: 100%;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.neu-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.neu-key {
+    height: 62px;
+    border: none;
+    border-radius: 22px;
+    background: var(--neu-surface);
+    color: var(--neu-text);
+    font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: var(--neu-inset);
+    transition:
+        box-shadow 0.16s ease,
+        transform 0.12s ease,
+        color 0.12s ease;
+}
+
+.neu-key:hover {
+    color: #000;
+    box-shadow: var(--neu-raised-sm);
+    transform: translateY(-1px);
+}
+
+.neu-key.is-popped,
+.neu-key:active {
+    box-shadow: var(--neu-raised);
+    transform: translateY(-4px) scale(1.03);
+    color: #000;
+}
+
+.neu-key-equals {
+    grid-column: span 2;
+    border-radius: 28px;
+}
+
+.neu-calculator .message {
+    min-height: 18px;
+    margin-top: 14px;
+    text-align: center;
+    color: #c45c5c;
+    font-size: 11px;
+}
+
+/* —— History panel (soft neu) —— */
+
+.history-panel {
+    background: var(--neu-surface);
+    border: none;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--neu-raised-sm);
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-heading h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.clear-history {
+    background: var(--neu-surface);
+    color: var(--muted);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 8px 12px;
+    box-shadow: var(--neu-inset);
+}
+
+.clear-history:active {
+    box-shadow: var(--neu-inset-press);
+}
+
+.history-list {
+    margin-top: 22px;
+    min-height: 370px;
+}
+
+.empty-history {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-history span {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: var(--neu-muted);
+}
+
+.empty-history small {
+    margin-top: 6px;
+}
+
+.history-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-item-top,
+.history-item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-expression {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.history-result {
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.history-date {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.delete-entry {
+    background: transparent;
+    color: #b85c5c;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.history-footer,
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.history-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.app-footer {
+    margin-top: 35px;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 22px 14px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .neu-calculator {
+        max-width: 100%;
+    }
+
+    .history-panel {
+        padding: 20px;
+    }
+
+    .neu-key {
+        height: 56px;
+    }
+
+    .history-list {
+        min-height: 150px;
+    }
+
+    .empty-history {
+        min-height: 150px;
+    }
+}
+
+@media (max-width: 380px) {
+    .neu-keypad {
+        gap: 10px;
+    }
+
+    .neu-key {
+        height: 50px;
+        font-size: 1.15rem;
+        border-radius: 18px;
+    }
+
+    .neu-calculator {
+        padding: 22px 16px 24px;
+        border-radius: 28px;
+    }
+}

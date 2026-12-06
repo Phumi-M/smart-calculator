@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Calculator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <h1 class="app-title">Smart Calculator</h1>
+
+        <section class="workspace">
+
+            <section class="calculator-panel neu-calculator">
+
+                <div class="display neu-display">
+                    <div id="expression" class="expression is-empty"></div>
+                    <div id="result" class="result">0</div>
+                </div>
+
+                <div class="keypad neu-keypad">
+
+                    <button type="button" class="key neu-key" data-action="clear">AC</button>
+                    <button type="button" class="key neu-key" data-action="backspace">DEL</button>
+                    <button type="button" class="key neu-key" data-action="percent">%</button>
+                    <button type="button" class="key neu-key" data-operator="/">/</button>
+
+                    <button type="button" class="key neu-key" data-number="7">7</button>
+                    <button type="button" class="key neu-key" data-number="8">8</button>
+                    <button type="button" class="key neu-key" data-number="9">9</button>
+                    <button type="button" class="key neu-key" data-operator="*">x</button>
+
+                    <button type="button" class="key neu-key" data-number="4">4</button>
+                    <button type="button" class="key neu-key" data-number="5">5</button>
+                    <button type="button" class="key neu-key" data-number="6">6</button>
+                    <button type="button" class="key neu-key" data-operator="-">-</button>
+
+                    <button type="button" class="key neu-key" data-number="1">1</button>
+                    <button type="button" class="key neu-key" data-number="2">2</button>
+                    <button type="button" class="key neu-key" data-number="3">3</button>
+                    <button type="button" class="key neu-key" data-operator="+">+</button>
+
+                    <button type="button" class="key neu-key" data-action="decimal">.</button>
+                    <button type="button" class="key neu-key" data-number="0">0</button>
+                    <button type="button" class="key neu-key neu-key-equals" data-action="calculate">=</button>
+
+                </div>
+
+                <p id="message" class="message" aria-live="polite"></p>
+
+            </section>
+
+            <aside class="history-panel">
+
+                <div class="history-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
+                        <h2>History</h2>
+                    </div>
+
+                    <button id="clear-history" class="clear-history">
+                        Clear all
+                    </button>
+                </div>
+
+                <div id="history-list" class="history-list">
+                    <div class="empty-history">
+                        <span>◷</span>
+                        <p>No calculations yet</p>
+                        <small>Your calculations will appear here.</small>
+                    </div>
+                </div>
+
+                <div class="history-footer">
+                    <span>RECENT HISTORY</span>
+                    <span id="history-count">0 RECORDS</span>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <footer class="app-footer">
+            <span>© 2026 Smart Calculator</span>
+            <span>DESIGNED FOR PRECISION</span>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+
+</body>
+</html>
